@@ -4,7 +4,7 @@ import type { IndexRow } from '@/lib/indexRows';
 import { Icon } from '@/components/ui/Icon';
 import s from './IndexList.module.css';
 
-export type IndexDensity = 'teaser' | 'package' | 'full';
+export type IndexDensity = 'package' | 'full';
 
 /**
  * The Index: the site's signature list. A row is a test with its count;
@@ -36,15 +36,7 @@ export function IndexList({
     <ol className={`${s.list} ${s[density]} ${numbered ? s.numbered : ''}`} aria-labelledby={labelledBy} role="list">
       {rows.map((row, i) => (
         <li key={row.key} className={s.row} data-test={row.testId}>
-          {density === 'teaser' ? (
-            <p className={s.teaserLine}>
-              <span className={s.name} lang="en">
-                {row.name}
-              </span>
-              {row.parameters.length > 0 && <span className={`${s.count} num`}>{row.parameters.length}</span>}
-            </p>
-          ) : (
-            <details className={s.item}>
+          <details className={s.item}>
               <summary className={s.summary}>
                 {numbered && (
                   <span className={`${s.index} num`} aria-hidden="true">
@@ -68,7 +60,6 @@ export function IndexList({
               </summary>
               <Body row={row} locale={locale} t={t} />
             </details>
-          )}
           {renderAction && <div className={s.action}>{renderAction(row)}</div>}
         </li>
       ))}

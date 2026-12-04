@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { serve } from './serve.mjs';
 
 const BASE = 'http://localhost:4177';
-const routes = ['/', '/packages/', '/tests/', '/home-collection/', '/about/', '/contact/'];
+const routes = ['/', '/packages/', '/tests/', '/home-collection/', '/about/', '/articles/', '/contact/'];
 const all = [...routes, ...routes.map((r) => `/ml${r}`), '/missing-page/'];
 const widths = [320, 360, 768, 1280, 1920];
 const axeSource = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');

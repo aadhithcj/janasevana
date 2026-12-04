@@ -45,6 +45,8 @@ export function start(root, tier) {
   const wide = matchMedia('(min-width: 64rem)');
   let canvas, draw, cfg, n, fade;
   let raf = 0, last = 0, t0 = 0, phaseOff = 0, target = 0, visible = true, shown = false;
+  // Box sizes, read in size() only: reading them in frame() would force a layout every frame.
+  let rootW = 1, heroMin = 1;
   let probe = [], gaps = [], tick = 0;
   // The pointer is a small spring: it eases toward the cursor, and its strength eases in and out.
   // It drives the soft hover glow around the cursor.
@@ -84,6 +86,8 @@ export function start(root, tier) {
 
   function size() {
     const r = root.getBoundingClientRect();
+    rootW = Math.max(1, r.width);
+    heroMin = Math.max(1, Math.min(hero.clientWidth, hero.clientHeight));
     const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / Math.max(1, r.width * r.height)));
     canvas.width = Math.max(1, Math.round(r.width * dpr));
     canvas.height = Math.max(1, Math.round(r.height * dpr));
@@ -134,8 +138,8 @@ export function start(root, tier) {
     ptr.x += (ptr.tx - ptr.x) * 0.25;
     ptr.y += (ptr.ty - ptr.y) * 0.25;
     ptr.s += (ptr.ts - ptr.s) * 0.08;
-    const sc = canvas.width / root.clientWidth;
-    const rad = 0.12 * Math.min(hero.clientWidth, hero.clientHeight) * sc;
+    const sc = canvas.width / rootW;
+    const rad = 0.12 * heroMin * sc;
     const push = tier === 'A' ? pack(now, rad, sc) : 0;
     draw(((now - t0) / TURN) * Math.PI * 2 + phaseOff, n, [ptr.x, ptr.y, tier === 'A' ? ptr.s : 0], rad, fade, tier === 'A' ? fx : undefined);
     // Plain properties, not attributes: writing an attribute every frame would restyle the page.
@@ -200,7 +204,15 @@ export function start(root, tier) {
     else stop();
   }).observe(hero);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
-  new ResizeObserver(() => size()).observe(root);
+  // Setting canvas.width reallocates the GPU buffer, so wait until the box stops changing size;
+  // meanwhile the browser stretches the current frame, which a moving resize never shows.
+  let sizing = 0;
+  const sizer = new ResizeObserver(() => {
+    clearTimeout(sizing);
+    sizing = setTimeout(size, 150);
+  });
+  sizer.observe(root);
+  sizer.observe(hero);
   wide.addEventListener('change', () => {
     stop();
     setup();
@@ -231,7 +243,7 @@ export function start(root, tier) {
       const speed = Math.hypot(mv.vx, mv.vy) / sc; // css px per second
       if (speed > 40 && now - mv.spawned >= FX.spawnMs) {
         mv.spawned = now;
-        const rad = 0.12 * Math.min(hero.clientWidth, hero.clientHeight) * sc;
+        const rad = 0.12 * heroMin * sc;
         // Each impulse carries a small share of the push; about six overlap at once.
         imps.push({ x, y, t: now, dx: mv.vx / (speed * sc), dy: mv.vy / (speed * sc), a: FX.strength * FX.reach * rad * Math.tanh(speed / 900) * 0.16 });
         if (imps.length > MAXI) imps.shift();

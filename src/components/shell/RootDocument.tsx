@@ -2,7 +2,7 @@ import { cardioPackage } from '@config/packages';
 import { getDict } from '@/i18n';
 import { headScript } from '@/lib/headScript';
 import { BUILD_TIME, offerState } from '@/lib/offer';
-import type { Locale } from '@/lib/paths';
+import { href, type Locale } from '@/lib/paths';
 import { businessJsonLd } from '@/lib/seo';
 import { BasketProvider } from '@/components/booking/BasketContext';
 import { Header } from './Header';
@@ -54,7 +54,11 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
             {children}
           </main>
           <Footer locale={locale} />
-          <ActionBar locale={locale} />
+          <ActionBar
+            locale={locale}
+            t={{ actionBarLabel: d.shell.actionBarLabel, call: d.shell.call, whatsapp: d.shell.whatsapp, review: d.basket.review }}
+            reviewHref={href(locale, 'homeCollection', 'book')}
+          />
           <MenuDialog locale={locale} labels={d.shell.nav} title={d.shell.menu} closeLabel={d.shell.closeMenu}>
             <MenuExtras locale={locale} />
           </MenuDialog>

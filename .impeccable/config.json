@@ -22,5 +22,6 @@
         "reason": "Claude triage: L122 is body::before, a full-width 3px scroll-progress bar fixed at the top of the window, not a one-sided card border"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }

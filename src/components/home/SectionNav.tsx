@@ -97,16 +97,26 @@ export function SectionNav({ items, label }: { items: Item[]; label: string }) {
     const queue = () => {
       if (!pending) pending = requestAnimationFrame(spy);
     };
+    // A drag-resize fires many events per frame: measure once per frame, not once per event.
+    let measuring = 0;
+    const queueMeasure = () => {
+      if (!measuring)
+        measuring = requestAnimationFrame(() => {
+          measuring = 0;
+          measure();
+        });
+    };
     spy();
     measure();
     document.fonts?.ready.then(measure);
     kick();
     addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', measure);
+    addEventListener('resize', queueMeasure);
     return () => {
       removeEventListener('scroll', queue);
-      removeEventListener('resize', measure);
+      removeEventListener('resize', queueMeasure);
       cancelAnimationFrame(pending);
+      cancelAnimationFrame(measuring);
       cancelAnimationFrame(raf.current);
       // Clear the handle too, or a remount (React's dev double-mount, fast refresh) finds a stale
       // id, believes the loop is running, and never eases the lines again.

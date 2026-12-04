@@ -60,19 +60,26 @@
 }
 
 /* The poster sits on the card like a pinned paper slip: white edge, the slip's one shadow. */
+/*
+ * The box takes its height from the aspect ratio alone, which a child's max-height: 100% cannot
+ * resolve against; tall posters then grew past it and pushed the hint out of the card. Placed
+ * absolutely, the poster's limits resolve against the box itself, so it fits whole and centred.
+ */
 .pin {
-  display: grid;
-  place-items: center;
+  --pin-pad: clamp(0.25rem, 0.15rem + 0.6vw, 0.75rem);
+  position: relative;
   aspect-ratio: 4 / 5;
-  padding: clamp(0.25rem, 0.15rem + 0.6vw, 0.75rem);
 }
 
 .thumb {
+  position: absolute;
+  inset: var(--pin-pad);
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100% - 2 * var(--pin-pad));
+  max-height: calc(100% - 2 * var(--pin-pad));
   width: auto;
   height: auto;
+  margin: auto;
   border: 3px solid #fff;
   border-radius: 6px;
   background: #fff;
@@ -81,7 +88,7 @@
 }
 
 @media (hover: hover) {
-  .motion .card:hover .thumb {
+  :global(.motion) .card:hover .thumb {
     translate: 0 -4px;
     rotate: -0.6deg;
   }
@@ -105,7 +112,7 @@
   align-items: center;
   gap: var(--space-1);
   min-height: 32px;
-  color: var(--link);
+  color: var(--teal-700);
   font-size: var(--step--1);
   font-weight: 700;
 }
@@ -190,7 +197,7 @@
   background: rgb(1 50 52 / 0.72);
 }
 
-.motion .dialog[open] {
+:global(.motion) .dialog[open] {
   animation: sheet-in var(--dur-base) var(--ease-out);
 }
 

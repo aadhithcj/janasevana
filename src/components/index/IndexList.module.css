@@ -13,20 +13,6 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/* ---- Teaser: names and counts only ---- */
-.teaserLine {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding: 0.7rem 0;
-  max-width: none;
-}
-
-.teaser .name {
-  font-size: var(--step-0);
-  font-weight: 500;
-}
-
 /* ---- Package and full: an openable row ---- */
 .item {
   min-width: 0;

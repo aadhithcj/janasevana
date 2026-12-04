@@ -1,0 +1,324 @@
+/*
+ * Articles: each one a mist panel. The printed pages sit as pinned paper slips (the posters'
+ * look) in a narrow column; the article itself is real text on a white tile beside them.
+ * Phones: heading, then the pages in a row, then the text.
+ */
+.section {
+  padding-block: calc(var(--section) * 0.5) 0;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 0.75rem + 2.5vw, 3.5rem);
+  border-radius: var(--radius-field);
+  background: var(--mist);
+}
+
+/* Long Malayalam words must wrap inside the panel instead of widening it. */
+.panel > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 48rem;
+}
+
+.published {
+  color: var(--teal-800);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.title {
+  font-size: var(--step-3);
+  font-weight: var(--hero-weight);
+  line-height: 1.12;
+  letter-spacing: var(--hero-track);
+}
+
+.title:lang(ml) {
+  font-family: var(--font-ml-display);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.titleMl {
+  font-family: var(--font-ml-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.byline {
+  color: var(--mist-ink-2);
+}
+
+/* ---------- Printed pages ---------- */
+.pages {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.pagesTitle {
+  color: var(--mist-ink-2);
+  font-family: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.thumbs[data-count='1'] {
+  grid-template-columns: minmax(0, 12rem);
+}
+
+.thumbLink {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  /* One step darker than --link: the label sits on mist, where --link falls just short of 4.5:1. */
+  color: var(--teal-700);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--shadow-slip);
+  transition: translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  :global(.motion) .thumbLink:hover .thumb {
+    translate: 0 -4px;
+    rotate: -0.6deg;
+  }
+}
+
+.thumbLabel {
+  min-height: 32px;
+}
+
+/* ---------- Text ---------- */
+.text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  /* Atkinson runs wide: 54ch keeps these English lines near 75 characters. */
+  max-width: 54ch;
+}
+
+.summaryTitle {
+  color: var(--mist-ink-2);
+  font-family: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.full {
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+}
+
+/* English pages: opens the full Malayalam text in the reader dialog. */
+.readBtn {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--teal-700);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.readBtn:hover {
+  background: var(--teal-100);
+}
+
+.readBtn svg {
+  flex: none;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.readBtn:hover svg {
+  translate: 3px 0;
+}
+
+/* A reading width, not the posters' wide sheet. */
+.reader {
+  width: min(100% - 1rem, 46rem);
+}
+
+.reader .body {
+  max-width: none;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  padding: clamp(1rem, 0.6rem + 1.6vw, 1.5rem);
+  font-family: var(--font-ml-body);
+  line-height: 1.8;
+  /* Malayalam compounds can be longer than a 320px line. */
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.body > * {
+  min-width: 0;
+}
+
+.body h3 {
+  margin-top: var(--space-3);
+  font-family: var(--font-ml-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.body ol,
+.body ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.body ul {
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li::marker {
+  color: var(--teal-600);
+  font-weight: 700;
+}
+
+.note {
+  max-width: var(--measure);
+  padding-block: var(--space-6) calc(var(--section) * 0.6);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+@media (min-width: 64rem) {
+  .panel {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+
+  .head {
+    grid-column: 1 / -1;
+  }
+
+  .pages {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .thumbs,
+  .thumbs[data-count='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .thumbs:not([data-count='1']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thumbs:not([data-count='1']) > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Full-size page in the posters' dialog ---------- */
+.pageBody {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.pageFull {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 1206px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.pager {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  background: var(--paper);
+}
+
+.pagerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.pagerBtn:hover:not(:disabled) {
+  background: var(--mist);
+}
+
+.pagerBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.back {
+  rotate: 180deg;
+}
+
+@media print {
+  .pages,
+  .readBtn {
+    display: none;
+  }
+}

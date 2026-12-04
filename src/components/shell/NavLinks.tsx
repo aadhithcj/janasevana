@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { href, type Locale, type PageId } from '@/lib/paths';
 
-const order: PageId[] = ['packages', 'tests', 'homeCollection', 'about', 'contact'];
+const order: PageId[] = ['packages', 'tests', 'homeCollection', 'about', 'articles', 'contact'];
 
 export function NavLinks({
   locale,

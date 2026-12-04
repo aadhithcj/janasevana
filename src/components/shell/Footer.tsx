@@ -4,6 +4,7 @@ import type { Locale } from '@/lib/paths';
 import { generalMessage, whatsappUrl } from '@/lib/whatsapp';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { Confirmed } from '@/components/ui/Unconfirmed';
+import { EmailText } from '@/components/ui/EmailText';
 import { LogoMark, LogoName } from './Logo';
 import { NavLinks } from './NavLinks';
 import s from './Footer.module.css';
@@ -70,7 +71,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 ))}
                 <li>
                   <a href={`mailto:${site.email}`} className={s.email}>
-                    {site.email.toLowerCase()}
+                    <EmailText email={site.email} />
                   </a>
                 </li>
               </ul>

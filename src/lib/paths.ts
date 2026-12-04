@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'ml';
 
-export type PageId = 'home' | 'packages' | 'tests' | 'homeCollection' | 'about' | 'contact';
+export type PageId = 'home' | 'packages' | 'tests' | 'homeCollection' | 'about' | 'articles' | 'contact';
 
 const slugs: Record<PageId, string> = {
   home: '/',
@@ -8,6 +8,7 @@ const slugs: Record<PageId, string> = {
   tests: '/tests/',
   homeCollection: '/home-collection/',
   about: '/about/',
+  articles: '/articles/',
   contact: '/contact/',
 };
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { getDict } from '@/i18n';
+import type { Dict } from '@/i18n';
 import { href, type Locale } from '@/lib/paths';
 import { Icon } from '@/components/ui/Icon';
 import s from './LabVideo.module.css';
@@ -14,13 +14,11 @@ const noop = () => () => {};
 /**
  * The lab's own portrait video, shown at its true 9:16 shape in a tall rounded card.
  * It plays muted while on screen and pauses when scrolled away. It never starts by itself
- * for reduced motion or Data Saver, and nothing is downloaded until it plays (preload none).
+ * for reduced motion, Data Saver or a slow connection, and nothing is downloaded until it plays (preload none).
  * Play/Pause and Sound sit under the video as labelled buttons, not on top of it.
  * Without JavaScript the browser's own controls are shown instead.
  */
-export function LabVideo({ locale }: { locale: Locale }) {
-  const d = getDict(locale);
-  const v = d.video;
+export function LabVideo({ locale, v }: { locale: Locale; v: Dict['video'] }) {
   const ref = useRef<HTMLVideoElement>(null);
   // False in the static HTML, true once hydrated: the custom controls need JavaScript.
   const ready = useSyncExternalStore(noop, () => true, () => false);
@@ -33,7 +31,9 @@ export function LabVideo({ locale }: { locale: Locale }) {
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    // The file is 4.6MB: on Data Saver or a 2G/3G connection it waits for a tap on Play.
+    const saveData = connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? '');
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

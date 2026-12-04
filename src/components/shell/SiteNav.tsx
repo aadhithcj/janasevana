@@ -6,7 +6,7 @@ import { href, type Locale, type PageId } from '@/lib/paths';
 import PillNav from './PillNav/PillNav';
 
 // No Home or Contact item: the logo links home and the Contact arrow button sits beside the capsule.
-const order: PageId[] = ['packages', 'tests', 'homeCollection', 'about'];
+const order: PageId[] = ['packages', 'tests', 'homeCollection', 'about', 'articles'];
 
 /**
  * React Bits PillNav with the requested settings (plain items, fill hover,

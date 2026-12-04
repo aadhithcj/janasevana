@@ -79,7 +79,7 @@
 }
 
 :lang(ml) .bar {
-  --pill-w: 78rem;
+  --pill-w: 83rem;
 }
 
 /* Without backdrop blur the glass is simply solid teal. */
@@ -297,7 +297,8 @@
   --ab-circle-fg: var(--deep);
 }
 
-.contact {
+/* `.bar` raises these above ArrowButton's own display, whichever stylesheet the build puts last. */
+.bar .contact {
   display: none;
 }
 
@@ -353,6 +354,22 @@
   }
 }
 
+/* Phones under 400px: "മലയാളം" is much wider than "EN", so on English pages the name ran under the
+   toggle. A tighter pill and a 1rem name make room; the pill stays 48px tall. */
+@media (max-width: 24.99rem) {
+  .seg {
+    padding: 0 12px;
+  }
+
+  .segMl {
+    font-size: 0.92rem;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+}
+
 /* Small phones: the mark gives way so the name, toggle and menu fit. */
 @media (max-width: 22.4rem) {
   .markLink {
@@ -372,7 +389,7 @@
 
 /* Desktop: the links and Contact join the bar; the menu stays an icon. */
 @media (min-width: 64rem) {
-  .contact {
+  .bar .contact {
     display: inline-flex;
   }
 
@@ -386,20 +403,53 @@
   }
 }
 
+/*
+ * Five links leave no room for the centred name just past 64rem: the menu until they fit.
+ * While the menu stands in for the links (here, and in Malayalam up to 90rem) the name sits
+ * beside the mark as on tablets, since Contact and both languages fill the right side.
+ */
+@media (min-width: 64rem) and (max-width: 67.49rem) {
+  .nav {
+    display: none;
+  }
+
+  .menuTrigger {
+    display: inline-flex;
+  }
+
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .home {
+    justify-self: start;
+    padding: 0;
+  }
+}
+
 /* Malayalam labels are longer: tighter pills, and the menu until they fit. */
-@media (min-width: 80rem) {
+@media (min-width: 90rem) {
   :lang(ml) .nav :global(.site-pill-nav) {
     --pn-x: 10px;
   }
 }
 
-@media (min-width: 64rem) and (max-width: 79.99rem) {
+@media (min-width: 64rem) and (max-width: 89.99rem) {
   :lang(ml) .nav {
     display: none;
   }
 
   :lang(ml) .menuTrigger {
     display: inline-flex;
+  }
+
+  :lang(ml) .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  :lang(ml) .home {
+    justify-self: start;
+    padding: 0;
   }
 }
 

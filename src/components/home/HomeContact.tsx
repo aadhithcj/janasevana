@@ -9,6 +9,7 @@ import { Photo } from '@/components/ui/Photo';
 import { Confirmed } from '@/components/ui/Unconfirmed';
 import { CompactSelection } from '@/components/booking/CompactSelection';
 import s from './HomeContact.module.css';
+import { EmailText } from '@/components/ui/EmailText';
 
 /**
  * Find the lab, in the page's panel language: the address set large with
@@ -56,7 +57,7 @@ export function HomeContact({ locale, onPage = false, children }: { locale: Loca
               <li>
                 <a href={`mailto:${site.email}`} className={s.tile}>
                   <span className={s.tileLabel}>{d.common.email}</span>
-                  <span className={`${s.tileValue} ${s.email}`}>{site.email.toLowerCase()}</span>
+                  <span className={`${s.tileValue} ${s.email}`}><EmailText email={site.email} /></span>
                   <Icon name="mail" className={s.tileIcon} />
                 </a>
               </li>
@@ -72,7 +73,7 @@ export function HomeContact({ locale, onPage = false, children }: { locale: Loca
                 </div>
               </li>
             </ul>
-            <CompactSelection locale={locale} bookHref={href(locale, 'homeCollection', 'book')} />
+            <CompactSelection labels={{ yourSelection: d.sections.yourSelection, reviewBooking: d.sections.reviewBooking }} bookHref={href(locale, 'homeCollection', 'book')} />
             {children}
           </div>
 

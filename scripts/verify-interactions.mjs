@@ -157,7 +157,8 @@ for (const [cat, expected] of [
   const p2 = await open('/home-collection/?package=cardio&preview-date=2026-11-20#book');
   await new Promise((r) => setTimeout(r, 200));
   const items2 = await p2.$eval('#book', (el) => el.innerText);
-  check('ended cardio offer is not prefilled', !items2.includes('Cardiovascular Health Package ('));
+  // No end date (config/packages.ts): the offer still prefills after its old 15 November end.
+  check('open-ended cardio offer still prefills', items2.includes('Cardiovascular Health Package ('));
   await p2.close();
 }
 
@@ -176,7 +177,7 @@ for (const [cat, expected] of [
 }
 
 // ---------- Offer dates ----------
-for (const [date, expect] of [['2026-10-20', 'upcoming'], ['2026-10-23T00:00', 'live'], ['2026-11-15T23:59', 'live'], ['2026-11-16T00:00', 'ended']]) {
+for (const [date, expect] of [['2026-10-20', 'upcoming'], ['2026-10-23T00:00', 'live'], ['2026-11-16T00:00', 'live'], ['2027-06-01', 'live']]) {
   const page = await open(`/?preview-date=${date}`);
   const state = await page.evaluate(() => document.documentElement.getAttribute('data-offer'));
   const cardioVisible = await page.evaluate(() => {

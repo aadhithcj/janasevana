@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { posters, type Poster } from '@config/posters';
 import { site, telHref } from '@config/site';
-import { getDict } from '@/i18n';
+import type { Dict } from '@/i18n';
 import { href, type Locale } from '@/lib/paths';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { Icon } from '@/components/ui/Icon';
@@ -24,9 +24,9 @@ function linkHref(p: Poster, locale: Locale) {
  * never cropped. A tap opens it full size in a native modal dialog with everything it says as
  * real text. Without JavaScript each card is a plain link to the full image.
  */
-export function Posters({ locale }: { locale: Locale }) {
-  const d = getDict(locale);
-  const t = d.posters;
+export type PosterStrings = Omit<Dict['posters'], 'askMessage'> & { askMessages: Record<string, string> };
+
+export function Posters({ locale, t }: { locale: Locale; t: PosterStrings }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<Poster | null>(null);
   const waNumber = site.phones.find((p) => p.whatsapp)!;
@@ -58,7 +58,7 @@ export function Posters({ locale }: { locale: Locale }) {
         <ul role="list" className={s.board}>
           {posters.map((p, i) => (
             <li key={p.id} data-reveal style={{ '--i': i } as React.CSSProperties}>
-              <a href={full(p)} className={s.card} onClick={(e) => show(e, p)} aria-label={t.open(p.title[locale])} aria-haspopup="dialog">
+              <a href={full(p)} className={s.card} onClick={(e) => show(e, p)} aria-haspopup="dialog">
                 <span className={s.pin}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={small(p)} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" className={s.thumb} />
@@ -116,7 +116,7 @@ export function Posters({ locale }: { locale: Locale }) {
                   </a>
                 </p>
                 <div className={s.actions}>
-                  <a href={whatsappUrl(t.askMessage(open.title[locale]))} className={s.wa} target="_blank" rel="noopener noreferrer">
+                  <a href={whatsappUrl(t.askMessages[open.id])} className={s.wa} target="_blank" rel="noopener noreferrer">
                     <Icon name="chat" />
                     {t.ask}
                   </a>
