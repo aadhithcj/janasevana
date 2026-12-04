@@ -12,7 +12,8 @@ export function offerBounds(window: OfferWindow): { start: number; end: number }
   return {
     start: Date.parse(`${window.startDate}T00:00:00${IST}`),
     // The end date is inclusive: the offer runs until midnight after it.
-    end: Date.parse(`${window.endDate}T00:00:00${IST}`) + 24 * 60 * 60 * 1000,
+    // No end date: the offer runs until further notice.
+    end: window.endDate ? Date.parse(`${window.endDate}T00:00:00${IST}`) + 24 * 60 * 60 * 1000 : Infinity,
   };
 }
 
@@ -33,6 +34,12 @@ export function offerState(window: OfferWindow, now: number): OfferState {
 export function offerScript(window: OfferWindow): string {
   const { start, end } = offerBounds(window);
   return `(function(){try{var n=Date.now(),p=new URLSearchParams(location.search).get('preview-date');if(p&&/^\\d{4}-\\d{2}-\\d{2}$/.test(p))n=Date.parse(p+'T12:00:00${IST}');else if(p&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$/.test(p))n=Date.parse(p+':00${IST}');document.documentElement.setAttribute('data-offer',n<${start}?'upcoming':n<${end}?'live':'ended')}catch(e){}})();`;
+}
+
+/** "23 October 2026 to 15 November 2026", or "From 23 October 2026" when the offer has no end date. */
+export function validityText(window: OfferWindow, locale: 'en' | 'ml', d: { validity: (a: string, b: string) => string; validFrom: (a: string) => string }): string {
+  const from = formatDate(window.startDate, locale);
+  return window.endDate ? d.validity(from, formatDate(window.endDate, locale)) : d.validFrom(from);
 }
 
 export function formatDate(iso: string, locale: 'en' | 'ml'): string {

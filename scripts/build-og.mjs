@@ -17,7 +17,7 @@ body{width:1200px;height:630px;background:#056a6d;color:#fff;font-family:Atk;pos
 .slip{position:absolute;left:64px;top:72px;width:420px;height:420px;background:#fff;border-radius:4px;box-shadow:0 30px 60px -30px rgba(1,50,52,.6);display:grid;place-items:center}
 .slip img{width:340px}
 .copy{position:absolute;left:552px;top:96px;right:64px}
-h1{font-family:Anek,AnekRupee;font-weight:740;font-stretch:78%;font-size:84px;line-height:.98}
+h1{font-family:Anek,AnekRupee;font-weight:740;font-stretch:78%;font-size:74px;line-height:.98}
 .ml{font-family:AnekML;font-weight:680;font-stretch:88%;font-size:46px;line-height:1.3;margin-top:18px;color:#dcefee}
 .meta{margin-top:30px;font-size:28px;line-height:1.45;color:#c9ecE9}
 .meta b{color:#fff;font-family:Anek;font-weight:650;font-size:34px}
@@ -25,7 +25,7 @@ svg{position:absolute;left:0;bottom:0;width:1200px;height:120px}
 </style></head><body>
 <div class="slip"><img src="${f('public/brand/logo-full.png')}"></div>
 <div class="copy"><h1>Janasevana Lab</h1><p class="ml">ജനസേവന ലാബ്</p>
-<p class="meta">Kaichoondy Jn., Alappuzha<br>Free home sample collection<br><b>0477 2288 413</b></p></div>
+<p class="meta">Kaichoondi Jn., Alappuzha<br>Free home sample collection<br><b>0477 2288 413</b></p></div>
 <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120V70C420 128 860 116 1200 26V120Z" fill="#f7faf9"/><path d="M0 62C420 120 860 108 1200 18" fill="none" stroke="#058e92" stroke-width="4"/></svg>
 </body></html>`;
 

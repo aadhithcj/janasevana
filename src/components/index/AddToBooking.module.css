@@ -87,3 +87,31 @@
 .add.lg:hover {
   background: var(--teal-900);
 }
+
+/* Package panels: once added, the way on to the booking form sits right under the button. */
+.addedWrap {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.addedWrap > button {
+  width: 100%;
+}
+
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  color: inherit;
+  font-weight: 700;
+}
+
+.next svg {
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.next:hover svg {
+  translate: 3px 0;
+}

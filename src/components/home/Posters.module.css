@@ -1,0 +1,365 @@
+/*
+ * Offers and notices: the lab's printed posters pinned like paper slips on mist cards.
+ * Every poster keeps its own shape (contain, never cropped) inside a card of one shape,
+ * so the board stays even. Two across on phones, four on wide screens.
+ */
+.section {
+  padding-block: calc(var(--section) * 0.3) calc(var(--section) * 0.6);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.title {
+  font-size: var(--t-statement);
+  font-weight: var(--hero-weight);
+  line-height: 1.04;
+  letter-spacing: var(--hero-track);
+}
+
+:lang(ml) .title {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.lede {
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: var(--step-0);
+}
+
+.board {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  margin: 0;
+}
+
+.board > li {
+  display: grid;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-2);
+  padding: clamp(0.625rem, 0.4rem + 1vw, 1.25rem);
+  border-radius: var(--radius-card);
+  background: var(--mist);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  background: var(--teal-100);
+}
+
+/* The poster sits on the card like a pinned paper slip: white edge, the slip's one shadow. */
+.pin {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: clamp(0.25rem, 0.15rem + 0.6vw, 0.75rem);
+}
+
+.thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border: 3px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--shadow-slip);
+  transition: translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .motion .card:hover .thumb {
+    translate: 0 -4px;
+    rotate: -0.6deg;
+  }
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:lang(ml) .cardTitle {
+  font-family: var(--font-ml-display);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  color: var(--link);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.hint svg {
+  width: 20px;
+  height: 20px;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.card:hover .hint svg {
+  translate: 3px 0;
+}
+
+/* Phones: two across, so the titles get smaller and the card itself is the tap target. */
+@media (max-width: 47.99rem) {
+  .cardTitle {
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+
+  :lang(ml) .cardTitle {
+    font-size: 0.9375rem;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .sheetBar {
+    padding-left: var(--space-4);
+  }
+
+  .sheetTitle {
+    font-size: var(--step-0);
+  }
+
+  .sheetBody {
+    padding: var(--space-4);
+  }
+}
+
+/* Very narrow screens: the close button keeps its cross and a hidden label. */
+@media (max-width: 29.99rem) {
+  .close {
+    width: var(--target);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .close span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 64rem) {
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Full-size dialog ---------- */
+.dialog {
+  width: min(100% - 1rem, 64rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(1 50 52 / 0.72);
+}
+
+.motion .dialog[open] {
+  animation: sheet-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.sheet {
+  display: grid;
+}
+
+.sheetBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.sheetTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:lang(ml) .sheetTitle {
+  font-family: var(--font-ml-display);
+  line-height: 1.45;
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.close:hover {
+  background: var(--mist);
+}
+
+.sheetBody {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.full {
+  display: block;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 9rem);
+  border-radius: 8px;
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.summary {
+  font-size: var(--step-0);
+}
+
+.mlText {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-left: 4px solid var(--teal-500);
+  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
+  background: var(--mist);
+  font-family: var(--font-ml-body);
+  line-height: 1.8;
+}
+
+.fromLab {
+  color: var(--mist-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.headline {
+  font-family: var(--font-ml-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.callLine {
+  color: var(--ink-2);
+}
+
+.tel {
+  color: var(--link);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.wa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp);
+  color: var(--whatsapp-ink);
+  font-weight: 700;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.wa:hover {
+  background: var(--whatsapp-press);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  color: var(--link);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .sheetBody {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .full {
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100dvh - 8rem);
+  }
+}
+
+@media print {
+  .section {
+    display: none;
+  }
+}

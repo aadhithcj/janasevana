@@ -19,7 +19,8 @@ export type PackageTest = {
 export type OfferWindow = {
   /** Inclusive calendar dates in Asia/Kolkata. */
   startDate: string;
-  endDate: string;
+  /** Leave out to keep the offer running until further notice. */
+  endDate?: string;
 };
 
 export type HealthPackage = {
@@ -43,7 +44,8 @@ export const cardioPackage: HealthPackage = {
   shortName: 'Cardiovascular Health Package',
   priceInr: 1299,
   freeHomeCollection: true,
-  window: { startDate: '2026-10-23', endDate: '2026-11-15' },
+  // First ran 23 Oct to 15 Nov 2026. Kept running on the owner's request (Dec 2026); add an endDate to end it.
+  window: { startDate: '2026-10-23' },
   tests: [
     {
       testId: 'fbs',

@@ -117,7 +117,7 @@ async function search(page, q) {
 
   // Valid
   await page.type('#book input[name="bookerName"]', 'Anu');
-  await page.type('#book input[name="area"]', 'Near Kaichoondy Jn. & temple');
+  await page.type('#book input[name="area"]', 'Near Kaichoondi Jn. & temple');
   await page.type('#book input[name="time"]', 'Tomorrow 7 am');
   await page.click('#book button[type="submit"]');
   await new Promise((r) => setTimeout(r, 200));
@@ -126,7 +126,7 @@ async function search(page, q) {
   check('valid submit opens one wa.me URL', opened.length === 1 && url.startsWith('https://wa.me/919188490413?text='), url.slice(0, 60));
   const text = decodeURIComponent(url.split('?text=')[1] ?? '');
   console.log('      message:\n' + text.split('\n').map((l) => '        ' + l).join('\n'));
-  check('message has name, booker, area, time, tests', ['Lakshmi Amma', 'Anu', 'Near Kaichoondy Jn. & temple', 'Tomorrow 7 am', 'Liver Function Test (LFT)', 'Thyroid Stimulating Hormone (TSH)'].every((x) => text.includes(x)));
+  check('message has name, booker, area, time, tests', ['Lakshmi Amma', 'Anu', 'Near Kaichoondi Jn. & temple', 'Tomorrow 7 am', 'Liver Function Test (LFT)', 'Thyroid Stimulating Hormone (TSH)'].every((x) => text.includes(x)));
   check('URL is fully encoded (no raw spaces, &, newlines)', !/[ \n&](?![^?]*$)/.test(url.split('?text=')[1] ?? '') && !/[ \n]/.test(url));
   const success = await page.evaluate(() => document.activeElement?.innerText ?? '');
   check('success state focused with resend link', /WhatsApp should now be open/.test(success) && /Open WhatsApp again/.test(success));

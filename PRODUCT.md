@@ -14,7 +14,7 @@ Pinned by the brief: Next.js App Router + TypeScript, static export (`output: 'e
 
 ## Users
 
-- Patients and families in Alappuzha, Kerala, around Kaichoondy Junction. Many are elderly or first-time smartphone users, on low-end Android phones and slow mobile data.
+- Patients and families in Alappuzha, Kerala, around Kaichoondi Junction. Many are elderly or first-time smartphone users, on low-end Android phones and slow mobile data.
 - Many read Malayalam first. Medical test names are usually said in English even in Malayalam speech ("CBC", "sugar test", "thyroid").
 - Often a son or daughter is booking for a parent, so the booking flow must work for someone arranging a visit on another person's behalf.
 - Their job on the site: trust the lab, see what it tests and what a package includes, and call, WhatsApp or book home collection in under a minute. Booking always ends in a phone call or a WhatsApp chat; there is no online account, payment or report lookup.

@@ -2,8 +2,8 @@ import { formatInr, type HealthPackage } from '@config/packages';
 import { getDict } from '@/i18n';
 import { packageItem } from '@/lib/basketItems';
 import { rowsFromPackage } from '@/lib/indexRows';
-import { formatDate } from '@/lib/offer';
-import type { Locale } from '@/lib/paths';
+import { validityText } from '@/lib/offer';
+import { href, type Locale } from '@/lib/paths';
 import { enquiryMessage, whatsappUrl } from '@/lib/whatsapp';
 import { Icon } from '@/components/ui/Icon';
 import { Photo } from '@/components/ui/Photo';
@@ -70,7 +70,7 @@ export function PackageSection({ pkg, locale }: { pkg: HealthPackage; locale: Lo
               </p>
               {pkg.window && (
                 <p className={s.period}>
-                  {d.common.validity(formatDate(pkg.window.startDate, locale), formatDate(pkg.window.endDate, locale))}. {d.hero.callToConfirm}
+                  {validityText(pkg.window, locale, d.common)}. {d.hero.callToConfirm}
                 </p>
               )}
 
@@ -92,6 +92,7 @@ export function PackageSection({ pkg, locale }: { pkg: HealthPackage; locale: Lo
                     addedLive: d.basket.addedLive(pkg.shortName),
                     removedLive: d.basket.removedLive(pkg.shortName),
                   }}
+                  next={{ href: href(locale, 'homeCollection', 'book'), label: d.front.continueBooking }}
                 />
                 <a href={whatsappUrl(message)} target="_blank" rel="noopener" className={s.wa}>
                   <Icon name="chat" />

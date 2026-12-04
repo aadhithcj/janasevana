@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const photos = [
-  // The lab's own shopfront at Kaichoondy Jn., supplied by the owner.
+  // The lab's own shopfront at Kaichoondi Jn., supplied by the owner.
   // Cropped to leave out an out-of-focus white object in the bottom-right corner.
   { name: 'storefront', src: 'storefront.png', widths: [480, 800, 1200], keep: [0.83, 0.88] },
   // Equipment images supplied by the owner (manufacturer photographs of the models the lab uses).

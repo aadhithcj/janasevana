@@ -13,3 +13,8 @@ next-env.d.ts
 .impeccable/live/
 .verify/
 .taste-skill/
+
+# Screenshot baselines and scratch
+/before/
+/stuff to add/
+/Claude outputs/

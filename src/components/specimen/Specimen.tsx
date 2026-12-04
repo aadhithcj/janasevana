@@ -74,7 +74,7 @@ export function Specimen() {
 
       <section className={s.block}>
         <h2 lang="en">Display: Anek (Latin and Malayalam)</h2>
-        <p lang="en" className={s.d5}>The lab at Kaichoondy Junction</p>
+        <p lang="en" className={s.d5}>The lab at Kaichoondi Junction</p>
         <p className={s.d5ml}>കൈചൂണ്ടി ജംഗ്ഷനിലെ ലാബ്</p>
         <p lang="en" className={s.d4}>Royal Package, 16 tests, ₹2,000</p>
         <p className={s.d4ml}>റോയൽ പാക്കേജ്, 16 ടെസ്റ്റുകൾ, ₹2,000</p>

@@ -90,7 +90,7 @@ for (const route of all) {
     tel: document.querySelectorAll('a[href^="tel:"]').length,
     wa: document.querySelectorAll('a[href^="https://wa.me/919188490413"]').length,
     text: document.body.innerText.length,
-    address: document.body.innerText.includes('Kaichoondy') || document.body.innerText.includes('കൈചൂണ്ടി'),
+    address: document.body.innerText.includes('Kaichoondi') || document.body.innerText.includes('കൈചൂണ്ടി'),
   }));
   if (!jsOff.tel || !jsOff.wa || jsOff.text < 500 || !jsOff.address) report(`JS off: ${JSON.stringify(jsOff)}`);
   await page.close();

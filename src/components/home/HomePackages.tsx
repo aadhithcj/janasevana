@@ -3,7 +3,7 @@ import { cardioPackage, formatInr, royalPackage, type HealthPackage } from '@con
 import { tests } from '@config/tests';
 import { getDict } from '@/i18n';
 import { packageItem } from '@/lib/basketItems';
-import { formatDate } from '@/lib/offer';
+import { validityText } from '@/lib/offer';
 import { href, type Locale } from '@/lib/paths';
 import { enquiryMessage, whatsappUrl } from '@/lib/whatsapp';
 import { Icon } from '@/components/ui/Icon';
@@ -112,7 +112,7 @@ function Panel({ pkg, locale }: { pkg: HealthPackage; locale: Locale }) {
       </p>
       {pkg.window && (
         <p className={s.period}>
-          {d.common.validity(formatDate(pkg.window.startDate, locale), formatDate(pkg.window.endDate, locale))}. {d.hero.callToConfirm}
+          {validityText(pkg.window, locale, d.common)}. {d.hero.callToConfirm}
         </p>
       )}
       <ul role="list" className={s.checks}>
@@ -149,6 +149,7 @@ function Panel({ pkg, locale }: { pkg: HealthPackage; locale: Locale }) {
             addedLive: d.basket.addedLive(pkg.shortName),
             removedLive: d.basket.removedLive(pkg.shortName),
           }}
+          next={{ href: href(locale, 'homeCollection', 'book'), label: d.front.continueBooking }}
         />
       </div>
       <ul role="list" className={s.facts}>

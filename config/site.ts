@@ -21,7 +21,7 @@ export const site = {
   address: {
     en: {
       building: 'Kattungal Building',
-      locality: 'Kaichoondy Jn.',
+      locality: 'Kaichoondi Jn.',
       city: 'Alappuzha',
       region: 'Kerala',
     },
@@ -56,7 +56,7 @@ export const site = {
   iso: 'ISO 9001:2015',
 
   /** Search link built from the address text. The exact pin needs the owner's confirmation. */
-  directionsQuery: 'Kattungal Building, Kaichoondy Junction, Alappuzha, Kerala',
+  directionsQuery: 'Kattungal Building, Kaichoondi Junction, Alappuzha, Kerala',
 
   hours: todo('Opening days and hours') as Confirmable<Hours>,
   mapPin: todo('Exact Google Maps pin or place link') as Confirmable<string>,
@@ -73,7 +73,7 @@ export const site = {
      * Until then the hero shows the current offer there instead.
      */
     hero: todo('Lab photo for the home hero') as Confirmable<string>,
-    /** The lab's shopfront at Kaichoondy Jn., supplied by the owner on 2026-10-24. Built by scripts/build-photos.mjs. */
+    /** The lab's shopfront at Kaichoondi Jn., supplied by the owner on 2026-10-24. Built by scripts/build-photos.mjs. */
     storefront: { status: 'confirmed', value: 'storefront' } as Confirmable<string>,
     team: todo('Photos of the team') as Confirmable<string>,
     collection: todo('Photo of a home collection visit') as Confirmable<string>,

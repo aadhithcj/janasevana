@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { cardioPackage, formatInr, royalPackage, type HealthPackage } from '@config/packages';
 import { site, telHref } from '@config/site';
 import { getDict } from '@/i18n';
-import { formatDate } from '@/lib/offer';
+import { validityText } from '@/lib/offer';
 import { href, type Locale } from '@/lib/paths';
 import { generalMessage, whatsappUrl } from '@/lib/whatsapp';
 import { ArrowButton } from '@/components/ui/ArrowButton';
@@ -109,7 +109,7 @@ function Offer({ pkg, locale }: { pkg: HealthPackage; locale: Locale }) {
       </p>
       {pkg.window && (
         <p className={s.slipFacts}>
-          {d.common.validity(formatDate(pkg.window.startDate, locale), formatDate(pkg.window.endDate, locale))}. {d.hero.callToConfirm}
+          {validityText(pkg.window, locale, d.common)}. {d.hero.callToConfirm}
         </p>
       )}
       {pkg.notice && (

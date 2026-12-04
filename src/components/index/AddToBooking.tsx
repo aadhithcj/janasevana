@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useBasket, type BasketItem } from '@/components/booking/BasketContext';
 import { Icon } from '@/components/ui/Icon';
 import s from './AddToBooking.module.css';
@@ -9,16 +10,19 @@ export function AddToBooking({
   item,
   labels,
   size = 'md',
+  next,
 }: {
   item: BasketItem;
   labels: { add: string; added: string; remove: string; addedLive: string; removedLive: string };
   /** lg: the one full-width booking action of a package panel. */
   size?: 'md' | 'lg';
+  /** Once added, a plain link on to the booking form, so the next step is always in view. */
+  next?: { href: string; label: string };
 }) {
   const basket = useBasket();
   const added = basket.has(item.id);
   if (added) {
-    return (
+    const button = (
       <button
         type="button"
         className={`${s.added} ${size === 'lg' ? s.lg : ''}`}
@@ -34,6 +38,16 @@ export function AddToBooking({
           <span className="visually-hidden">: {item.name}</span>
         </span>
       </button>
+    );
+    if (!next) return button;
+    return (
+      <span className={s.addedWrap}>
+        {button}
+        <Link href={next.href} className={s.next}>
+          {next.label}
+          <Icon name="arrow" />
+        </Link>
+      </span>
     );
   }
   return (

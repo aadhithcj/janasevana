@@ -20,7 +20,11 @@ export type IconName =
   | 'arrow'
   | 'alert'
   | 'print'
-  | 'note';
+  | 'note'
+  | 'play'
+  | 'pause'
+  | 'sound'
+  | 'mute';
 
 const paths: Record<IconName, React.ReactNode> = {
   phone: (
@@ -97,6 +101,20 @@ const paths: Record<IconName, React.ReactNode> = {
     <>
       <path d="M6.5 3.5h8l3 3v14h-11z" />
       <path d="M9 10h6M9 13.5h6M9 17h3.5" />
+    </>
+  ),
+  play: <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />,
+  pause: <path d="M8.5 5.5v13M15.5 5.5v13" />,
+  sound: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+      <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+    </>
+  ),
+  mute: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+      <path d="m16 9.5 5 5M21 9.5l-5 5" />
     </>
   ),
 };

@@ -71,7 +71,7 @@ def avg_width(font_path, text):
     return sum(widths) / len(widths), f
 
 
-SAMPLE = 'The lab at Kaichoondy Junction comes to your home and takes the sample'
+SAMPLE = 'The lab at Kaichoondi Junction comes to your home and takes the sample'
 arial = r'C:\Windows\Fonts\arial.ttf'
 if os.path.exists(arial):
     for name, src in [('Atkinson', 'AtkinsonHyperlegibleNext-latin-var.woff2'), ('Anek Latin', 'AnekLatin-latin-var.woff2')]:

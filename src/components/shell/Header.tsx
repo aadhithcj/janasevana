@@ -6,7 +6,6 @@ import { LogoMark, LogoName } from './Logo';
 import { HomeLink } from './HomeLink';
 import { LangToggle } from './LangToggle';
 import { SiteNav } from './SiteNav';
-import { RequestLink } from './RequestLink';
 import { MenuTrigger } from './Menu';
 import s from './Header.module.css';
 
@@ -39,7 +38,6 @@ export function Header({ locale }: { locale: Locale }) {
         </HomeLink>
         <div className={s.end}>
           <LangToggle locale={locale} label={t.language} />
-          <RequestLink locale={locale} />
           <ArrowButton href={href(locale, 'contact')} className={s.contact}>
             {t.nav.contact}
           </ArrowButton>

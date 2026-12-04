@@ -1,11 +1,11 @@
 /** English strings. Facts (prices, names, numbers) come from config/, not from here. */
 export const en = {
   meta: {
-    siteTitle: 'Janasevana Lab, Kaichoondy Jn., Alappuzha',
+    siteTitle: 'Janasevana Lab, Kaichoondi Jn., Alappuzha',
     siteDescription:
-      'Diagnostic laboratory at Kattungal Building, Kaichoondy Jn., Alappuzha. Blood and urine tests, rapid tests, ECG and lung function tests, with free home sample collection. Call 0477 2288 413 or WhatsApp +91 91884 90413.',
+      'Diagnostic laboratory at Kattungal Building, Kaichoondi Jn., Alappuzha. Blood and urine tests, rapid tests, ECG and lung function tests, with free home sample collection. Call 0477 2288 413 or WhatsApp +91 91884 90413.',
     pages: {
-      home: 'Janasevana Lab, Kaichoondy Jn., Alappuzha',
+      home: 'Janasevana Lab, Kaichoondi Jn., Alappuzha',
       packages: 'Health packages',
       tests: 'Find a test',
       homeCollection: 'Free home sample collection',
@@ -17,7 +17,7 @@ export const en = {
       tests: 'Search the tests Janasevana Lab does by name or by an everyday word, and add them to a WhatsApp booking.',
       homeCollection: 'A sample collector from Janasevana Lab visits your home for free. Book by call or WhatsApp.',
       about: 'The lab, its equipment, its team and how to read a Janasevana Lab report.',
-      contact: 'Address, phone numbers, WhatsApp, email and directions for Janasevana Lab, Kaichoondy Jn., Alappuzha.',
+      contact: 'Address, phone numbers, WhatsApp, email and directions for Janasevana Lab, Kaichoondi Jn., Alappuzha.',
     },
   },
 
@@ -50,6 +50,7 @@ export const en = {
     freeHomeCollection: 'Free home sample collection',
     tests: (n: number) => `${n} tests`,
     validity: (from: string, to: string) => `${from} to ${to}`,
+    validFrom: (from: string) => `From ${from}`,
     offerEnded: (to: string) => `This offer ended on ${to}.`,
     offerUpcoming: (from: string) => `This offer starts on ${from}.`,
     callNumber: (n: string) => `Call ${n}`,
@@ -61,9 +62,9 @@ export const en = {
     directionsNote: 'The map searches our address. Call us if you need the exact spot.',
     hours: 'Opening hours',
     iso: 'ISO 9001:2015 certified',
-    heroPhotoAlt: 'Janasevana Lab at Kattungal Building, Kaichoondy Junction',
+    heroPhotoAlt: 'Janasevana Lab at Kattungal Building, Kaichoondi Junction',
     photoAlt: {
-      storefront: 'The Janasevana Lab shopfront at Kaichoondy Junction, with its sign',
+      storefront: 'The Janasevana Lab shopfront at Kaichoondi Junction, with its sign',
       equipment: (name: string) => `${name} analyser`,
     },
     photoSlot: {
@@ -83,6 +84,31 @@ export const en = {
     nothingSent: 'Nothing is sent until you press send in WhatsApp.',
   },
 
+  video: {
+    title: 'See inside the lab',
+    lede: 'A one-minute look around the lab at Kaichoondi Junction: the front desk, the automated analysers and a lung function test.',
+    label: 'Video: a look around Janasevana Lab',
+    play: 'Play',
+    pause: 'Pause',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+    fallback: 'Your browser cannot play this video.',
+    aboutLink: 'About the lab and its equipment',
+  },
+
+  posters: {
+    title: 'Offers and notices',
+    lede: 'The lab’s latest posters. Tap one to see it full size and read what it says.',
+    open: (t: string) => `Open poster: ${t}`,
+    openHint: 'View full size',
+    close: 'Close',
+    poster: 'Poster',
+    fromLab: 'In Malayalam, from the lab:',
+    callLine: 'For details and booking, call or WhatsApp',
+    ask: 'Ask on WhatsApp',
+    askMessage: (t: string) => `Hello Janasevana Lab,\nI saw your poster: ${t}. Please tell me more.`,
+  },
+
   front: {
     isoLine: 'ISO 9001:2015 certified',
     searchTitle: 'What do you need?',
@@ -93,7 +119,7 @@ export const en = {
     searchSubmit: 'Search',
     searchCats: 'Or start from what you are checking',
     sectionNavLabel: 'Sections of this page',
-    sectionNav: ['Top', 'Search', 'What we do', 'Packages', 'Home collection', 'Team', 'Find the lab'],
+    sectionNav: ['Top', 'Video', 'Search', 'What we do', 'Packages', 'Posters', 'Home collection', 'Team', 'Find the lab'],
     findSign: 'Look for this sign.',
     collectTitle: 'Book a free home visit',
     searchAll: 'All tests',
@@ -119,8 +145,7 @@ export const en = {
     deptPrev: 'Previous department',
     deptNext: 'Next department',
     teamTitle: 'The team behind your report',
-    request: 'Your request',
-    requestCount: (n: number) => (n === 1 ? '1 item in your request' : `${n} items in your request`),
+    continueBooking: 'Continue to booking',
   },
 
   hero: {
@@ -131,7 +156,7 @@ export const en = {
     promiseUnderline: 2,
     subLead: 'Free home sample collection.',
     subBody: 'A blood sample collector visits you.',
-    meta: 'Janasevana Lab, Kaichoondy Jn., Alappuzha',
+    meta: 'Janasevana Lab, Kaichoondi Jn., Alappuzha',
     sub: 'Free home sample collection. A blood sample collector visits you.',
     offerTests: (n: number) => `${n} tests, free home sample collection`,
     callToConfirm: 'Call to confirm.',
@@ -148,7 +173,7 @@ export const en = {
     seeAll: 'See every test',
     team: 'The people who run your tests',
     contact: 'Find the lab',
-    mapTitle: 'Map: Janasevana Lab, Kattungal Building, Kaichoondy Junction, Alappuzha',
+    mapTitle: 'Map: Janasevana Lab, Kattungal Building, Kaichoondi Junction, Alappuzha',
     mapCaption: 'The map shows a search for our address. Call us to confirm the exact spot.',
     openMap: 'Open in Google Maps',
     yourSelection: 'Your selection',
@@ -156,8 +181,8 @@ export const en = {
   },
 
   home: {
-    place: 'Kattungal Building, Kaichoondy Jn., Alappuzha',
-    h1: ['The lab at Kaichoondy Junction', 'that comes to your home.'],
+    place: 'Kattungal Building, Kaichoondi Jn., Alappuzha',
+    h1: ['The lab at Kaichoondi Junction', 'that comes to your home.'],
     lede:
       'Blood and urine tests, rapid tests, ECG and lung function tests. Free home sample collection: call or WhatsApp, and a sample collector visits you.',
     callCta: 'Call the lab',
@@ -369,7 +394,7 @@ export const en = {
 
   about: {
     h1: 'About Janasevana Lab',
-    lede: 'A diagnostic laboratory at Kattungal Building, Kaichoondy Jn., Alappuzha. The lab tests blood and urine samples, runs rapid tests, and offers ECG and lung function tests, with free home sample collection.',
+    lede: 'A diagnostic laboratory at Kattungal Building, Kaichoondi Jn., Alappuzha. The lab tests blood and urine samples, runs rapid tests, and offers ECG and lung function tests, with free home sample collection.',
     kit: {
       haematology: 'Haematology analyser',
       biochemistry: 'Biochemistry analyser',
